@@ -17,4 +17,4 @@ Footage is real Claude Code 2.1.335 in a WezTerm window, captured state by state
 | 8 | 9.8–13.0 s | 7.4–10.6 s | Hold, zoom out, cursor returns to its start | Finished draft, not sent |
 | 9 | 13.0–16.6 s | none | End card | "reply-to-selection" / "github.com/varnaa/reply-to-selection" / "by Varnaa" |
 
-Cards: plum #6B21A8, ink #F5F2FB, pink #D4136E underline, San Francisco (-apple-system), from the House of Varnaa site tokens. No voice, no music. The GIF is beats 2 to 8 only, 1600x900 at 30 fps, and loops on the wide shot.
+Cards: plum #6B21A8, ink #F5F2FB, pink #D4136E underline, San Francisco (-apple-system), from the House of Varnaa site tokens. No voice, no music. The GIF is beats 2 to 8 only, 1200x675 at 20 fps, and loops on the wide shot.
