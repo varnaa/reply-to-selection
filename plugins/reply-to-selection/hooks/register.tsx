@@ -24,7 +24,7 @@ async function quoteSelectionIntoPrompt($: ClaudeCode) {
 
   const quotedLines = selectedText
     .split('\n')
-    .map((line: string) => `> ${line}`)
+    .map((line: string) => (line ? `> ${line}` : '>'))
     .join('\n')
 
   await $.prompt.fill({ text: quotedLines + QUOTE_END, mode: 'insert' })
@@ -35,6 +35,7 @@ export const register: Register = on => {
   on('ui.key', { component: 'Prompt' }, async ($, keyPress, next) => {
     if (keyPress.ctrl && keyPress.key === REPLY_KEY) {
       await quoteSelectionIntoPrompt($)
+      // An empty answer tells Claude Code the key was handled here.
       return {}
     }
     return next(keyPress)

@@ -7,7 +7,7 @@
     {
       "name": "reply-to-selection",
       "source": "./plugins/reply-to-selection",
-      "description": "Reply to one line of Claude's answer: select it, press Ctrl+Q, and it goes into your prompt as a quote."
+      "description": "Reply to part of Claude's answer: select it, press Ctrl+Q, and it goes into your prompt as a quote."
     }
   ]
 }

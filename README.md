@@ -1,6 +1,6 @@
 # Reply to selection
 
-A Claude Code mod that lets you reply to one line of Claude's answer in the terminal. Select the line, press Ctrl+Q, and it goes into your prompt as a quote with the cursor after it.
+A Claude Code mod that lets you reply to part of Claude's answer in the terminal. Select the text, press Ctrl+Q, and it goes into your prompt as a quote with the cursor after it.
 
 ![Selecting a line in Claude's answer and replying to it](docs/demo.gif)
 
@@ -27,7 +27,7 @@ In Claude Code, run:
 
 Then restart Claude Code. The **↩ Reply** button appears above the prompt.
 
-**Needs** Claude Code 2.1.334 or later, in the fullscreen layout. That is the layout where Claude Code tracks mouse selection. If scrolling up shows a **Jump to bottom** button, you are in it.
+**Needs** the fullscreen layout of Claude Code. Tested on 2.1.335. That is the layout where Claude Code tracks mouse selection. If scrolling up shows a **Jump to bottom** button, you are in it.
 
 ## Cmd+Enter in WezTerm
 
@@ -35,11 +35,11 @@ Terminals do not pass Cmd keys to the program inside them. In WezTerm, [two line
 
 ## Where to start reading
 
-All the code is in [`plugins/reply-to-selection/hooks/register.tsx`](plugins/reply-to-selection/hooks/register.tsx), about 50 lines. `quoteSelectionIntoPrompt` reads the last mouse selection with `$.ui.selection()` and writes the quote with `$.prompt.fill()`. The `ui.key` hook handles Ctrl+Q. The `ui.render` hook draws the Reply button.
+All the code is in [`plugins/reply-to-selection/hooks/register.tsx`](plugins/reply-to-selection/hooks/register.tsx), under 60 lines. `quoteSelectionIntoPrompt` reads the last mouse selection with `$.ui.selection()` and writes the quote with `$.prompt.fill()`. The `ui.key` hook handles Ctrl+Q. The `ui.render` hook draws the Reply button.
 
 ## Similar projects
 
-Others have built the same idea in different ways:
+Other mods that do this:
 
 - [vakovalskii/quote-reply](https://github.com/vakovalskii/quote-reply) adds a `/reply` command as well as a button.
 - [DiegoHermosilloP/reply-quote](https://github.com/DiegoHermosilloP/reply-quote) stacks several quotes and estimates tokens.
