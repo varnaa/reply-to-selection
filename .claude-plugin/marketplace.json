@@ -1,0 +1,7 @@
+{
+  "name": "reply-to-selection",
+  "owner": { "name": "Varnaa" },
+  "plugins": [
+    { "name": "reply-to-selection", "source": "./plugins/reply-to-selection", "description": "Select text in a Claude Code chat, press a key, and it lands in your prompt as a quote." }
+  ]
+}

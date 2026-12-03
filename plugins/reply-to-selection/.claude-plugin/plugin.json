@@ -1,0 +1,11 @@
+{
+  "name": "reply-to-selection",
+  "version": "0.1.2",
+  "description": "Select text in a Claude Code chat, press Ctrl+Q (or click Reply), and it lands in your prompt as a quote.",
+  "author": {
+    "name": "Varnaa"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/varnaa/reply-to-selection",
+  "repository": "https://github.com/varnaa/reply-to-selection"
+}
