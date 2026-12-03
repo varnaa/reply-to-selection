@@ -4,6 +4,8 @@ A Claude Code mod that lets you reply to part of Claude's answer in the terminal
 
 ![Selecting a line in Claude's answer and replying to it](docs/demo.gif)
 
+The demo presses Cmd+Enter in WezTerm ([see below](#cmdenter-in-wezterm)). In any terminal, Ctrl+Q does the same.
+
 ## What it does
 
 **Quotes what you selected.** Select any text in Claude's answer with the mouse, then press **Ctrl+Q** or click **↩ Reply** above the prompt. The text goes into your prompt like this, and you type your reply where the cursor is:
