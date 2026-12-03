@@ -27,7 +27,7 @@ In Claude Code, run:
 
 Then restart Claude Code. The **↩ Reply** button appears above the prompt.
 
-**Needs** the fullscreen layout of Claude Code. Tested on 2.1.335. That is the layout where Claude Code tracks mouse selection. If scrolling up shows a **Jump to bottom** button, you are in it.
+**Needs** the fullscreen layout of Claude Code, where it tracks mouse selection. If scrolling up shows a **Jump to bottom** button, you are in it. Tested on Claude Code 2.1.335.
 
 ## Cmd+Enter in WezTerm
 
