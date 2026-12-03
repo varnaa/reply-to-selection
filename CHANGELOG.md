@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.1.2
-- The quote ends with ` -- ` and the cursor stays on that line, so you keep typing.
+## 0.2.0
+- Code rewritten for reading: named constants, typed hooks, comments that say why.
+- The hint above the prompt shows Ctrl+Q.
 
-## 0.1.1
-- Hint above the prompt shows the shortcut.
+## 0.1.2
+- The quote ends with ` -- ` and the cursor stays on that line.
 
 ## 0.1.0
-- First version: Ctrl+Q or the Reply button quotes the selected chat text into the prompt.
+- Ctrl+Q or the Reply button quotes the selected text into the prompt.

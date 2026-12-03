@@ -1,33 +1,56 @@
-import type { Register } from 'claude-code'
+import type { Hook, Register } from 'claude-code'
 
-// Select text in the chat, then press Cmd+Enter or Ctrl+Q (or click the button above the
-// prompt): the selection lands in the prompt as "> " quote lines.
-async function reply($: any) {
-  const selected = await $.ui.selection()
-  const text = selected?.text?.trim()
-  if (!text) {
+// The handle every hook receives as its first argument.
+type ClaudeCode = Parameters<Hook<'ui.key'>>[0]
+
+// Ctrl+Q arrives as the character "q" with ctrl held.
+const REPLY_KEY = 'q'
+
+// Text placed after the quote. The cursor ends up right after it,
+// so the reply is typed on the same line as the quote.
+const QUOTE_END = ' -- '
+
+// Turns the person's last mouse selection into "> " lines and puts
+// them in the prompt at the cursor. Shows a short notice when nothing
+// is selected.
+async function quoteSelectionIntoPrompt($: ClaudeCode) {
+  const selection = await $.ui.selection()
+  const selectedText = selection?.text.trim()
+
+  if (!selectedText) {
     $.ui.toast('Select some text in the chat first')
     return
   }
-  const quote = text.split('\n').map((line: string) => `> ${line}`).join('\n')
-  await $.prompt.fill({ text: `${quote} -- `, mode: 'insert' })
+
+  const quotedLines = selectedText
+    .split('\n')
+    .map((line: string) => `> ${line}`)
+    .join('\n')
+
+  await $.prompt.fill({ text: quotedLines + QUOTE_END, mode: 'insert' })
 }
 
 export const register: Register = on => {
-  on('ui.key', { component: 'Prompt' }, async ($, e, next) => {
-    if (e.ctrl && e.key === 'q') {
-      await reply($)
+  // The keyboard shortcut. Every other key goes on to Claude Code.
+  on('ui.key', { component: 'Prompt' }, async ($, keyPress, next) => {
+    if (keyPress.ctrl && keyPress.key === REPLY_KEY) {
+      await quoteSelectionIntoPrompt($)
       return {}
     }
-    return next(e)
+    return next(keyPress)
   })
 
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
-    const { Box, Button, Text } = $.ui.resolve(e)
+  // The Reply button, in the row above the prompt.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, render, next) => {
+    if (render.props.hasSurvey) {
+      return next(render)
+    }
+
+    const { Box, Button, Text } = $.ui.resolve(render)
+
     return (
       <Box>
-        <Button key="reply" label="↩ Reply" onPress={() => reply($)} />
+        <Button key="reply" label="↩ Reply" onPress={() => quoteSelectionIntoPrompt($)} />
         <Text dimColor> select text, then Ctrl+Q</Text>
       </Box>
     )

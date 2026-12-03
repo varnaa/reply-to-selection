@@ -1,56 +1,53 @@
 # Reply to selection
 
-**Reply to one line of Claude's answer, from the terminal.**
+A Claude Code mod that lets you reply to one line of Claude's answer in the terminal. Select the line, press Ctrl+Q, and it goes into your prompt as a quote with the cursor after it.
 
-Claude Desktop lets you highlight part of an answer and reply to it. Claude Code in the terminal doesn't. This mod adds it.
+![Selecting a line in Claude's answer and replying to it](docs/demo.gif)
 
-![Select text, press a key, reply](docs/demo.gif)
+## What it does
 
-1. Select any text in Claude's answer with your mouse.
-2. Press **Ctrl+Q**, or click **↩ Reply** above the prompt.
-3. The text lands in your prompt as a quote, with the cursor ready after it:
+**Quotes what you selected.** Select any text in Claude's answer with the mouse, then press **Ctrl+Q** or click **↩ Reply** above the prompt. The text goes into your prompt like this, and you type your reply where the cursor is:
 
 ```
-> Payment is due 30 days after delivery. -- █
+> Payment is due 30 days after delivery. -- does this cover licences too?
 ```
 
-Type your question and send. Claude knows exactly which part you mean.
+**Keeps several lines together.** A selection of three lines becomes three `>` lines. The reply goes after the last one.
+
+**Stays local.** It reads your selection and writes to your prompt. It sends nothing and saves nothing.
 
 ## Install
 
-In Claude Code:
+In Claude Code, run:
 
 ```
 /plugin marketplace add varnaa/reply-to-selection
 /plugin install reply-to-selection@reply-to-selection
 ```
 
-Restart Claude Code. You'll see **↩ Reply** above the prompt.
+Then restart Claude Code. The **↩ Reply** button appears above the prompt.
 
-## Requirements
+**Needs** Claude Code 2.1.334 or later, in the fullscreen layout. That is the layout where Claude Code tracks mouse selection. If scrolling up shows a **Jump to bottom** button, you are in it.
 
-- Claude Code with mods support (tested on 2.1.334).
-- The fullscreen layout, where Claude Code tracks what you select with the mouse. If you see "Jump to bottom" while scrolling, you're in it.
+## Cmd+Enter in WezTerm
 
-## Optional: Cmd+Enter in WezTerm
+Terminals do not pass Cmd keys to the program inside them. In WezTerm, [two lines in your config](extras/wezterm-cmd-enter.lua) make Cmd+Enter send Ctrl+Q. They also stop WezTerm from quitting on Ctrl+Q, which it does by default. Cmd+Q still quits.
 
-Terminals don't pass Cmd keys to the app inside them. If you use WezTerm, [two lines in your config](extras/wezterm-cmd-enter.lua) turn Cmd+Enter into the reply key. They also stop WezTerm quitting on Ctrl+Q, which it does by default. Cmd+Q still quits.
+## Where to start reading
 
-## How it works
-
-About 40 lines in [`register.tsx`](plugins/reply-to-selection/hooks/register.tsx). The mod reads your last mouse selection with `$.ui.selection()`, turns each line into a `>` quote, and puts it in your draft with `$.prompt.fill()`. It sends nothing anywhere and stores nothing.
+All the code is in [`plugins/reply-to-selection/hooks/register.tsx`](plugins/reply-to-selection/hooks/register.tsx), about 50 lines. `quoteSelectionIntoPrompt` reads the last mouse selection with `$.ui.selection()` and writes the quote with `$.prompt.fill()`. The `ui.key` hook handles Ctrl+Q. The `ui.render` hook draws the Reply button.
 
 ## Similar projects
 
-Other people have built their own take on this, and you might prefer one of them:
+Others have built the same idea in different ways:
 
-- [vakovalskii/quote-reply](https://github.com/vakovalskii/quote-reply): button above the prompt and a `/reply` command.
-- [DiegoHermosilloP/reply-quote](https://github.com/DiegoHermosilloP/reply-quote): stacked quotes and token estimates.
-- [vadegg/claude-cli-reply](https://github.com/vadegg/claude-cli-reply): a clipboard-based hotkey.
-- [daniel7an/herdr-quote-reply](https://github.com/daniel7an/herdr-quote-reply): the same idea for herdr panes.
+- [vakovalskii/quote-reply](https://github.com/vakovalskii/quote-reply) adds a `/reply` command as well as a button.
+- [DiegoHermosilloP/reply-quote](https://github.com/DiegoHermosilloP/reply-quote) stacks several quotes and estimates tokens.
+- [vadegg/claude-cli-reply](https://github.com/vadegg/claude-cli-reply) works through the clipboard with a hotkey.
+- [daniel7an/herdr-quote-reply](https://github.com/daniel7an/herdr-quote-reply) does it for herdr panes.
 
-This one aims for the fewest keystrokes: one key, and the cursor waits on the quote's own line.
+This one uses a single key and keeps your reply on the same line as the quote.
 
 ## Licence
 
-MIT. Made by [Varnaa](https://houseofvarnaa.com).
+MIT. By [Varnaa](https://houseofvarnaa.com).

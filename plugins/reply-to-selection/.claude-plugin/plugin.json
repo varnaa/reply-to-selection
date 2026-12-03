@@ -1,7 +1,7 @@
 {
   "name": "reply-to-selection",
-  "version": "0.1.2",
-  "description": "Select text in a Claude Code chat, press Ctrl+Q (or click Reply), and it lands in your prompt as a quote.",
+  "version": "0.2.0",
+  "description": "Reply to one line of Claude's answer: select it, press Ctrl+Q, and it goes into your prompt as a quote.",
   "author": {
     "name": "Varnaa"
   },
