@@ -28,7 +28,7 @@ export const register: Register = on => {
     return (
       <Box>
         <Button key="reply" label="↩ Reply" onPress={() => reply($)} />
-        <Text dimColor> select text, then ⌘ Enter</Text>
+        <Text dimColor> select text, then Ctrl+Q</Text>
       </Box>
     )
   })
